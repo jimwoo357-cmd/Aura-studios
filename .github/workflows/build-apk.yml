@@ -35,6 +35,3 @@ jobs:
         with:
          name: AuraStudios-APK
          path: AuraStudios.apk
-        with:
-          name: AuraStudios-APK
-          path: AuraStudios.apk
