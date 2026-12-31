@@ -1,0 +1,823 @@
+:root {
+  /* Paleta dark oficial estilo Telegram */
+  --tg-bg: #0e1621;
+  --tg-bg-deep: #0b121b;
+  --tg-header: #17212b;
+  --tg-bubble: #182533;
+  --tg-bubble-border: #243548;
+  --tg-text: #f5f9ff;
+  --tg-text-muted: #8ea5be;
+
+  /* Botões inline escuros com borda neon azul */
+  --tg-btn-bg: rgba(17, 29, 43, 0.94);
+  --tg-btn-bg-hover: rgba(0, 152, 255, 0.16);
+  --neon-blue: #00a8ff;
+  --neon-blue-bright: #38c6ff;
+  --neon-blue-glow: rgba(0, 168, 255, 0.42);
+
+  /* Destaques */
+  --promo-red: #ff2442;
+  --promo-red-dark: #c8102e;
+  --promo-yellow: #fde047;
+  --green: #22c55e;
+  --green-border: #34d399;
+  --danger: #f43f5e;
+  --radius-bubble: 16px;
+  --radius-btn: 11px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--tg-bg);
+  color: var(--tg-text);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--tg-bg);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(0, 168, 255, 0.11), transparent 36%),
+    radial-gradient(circle at 82% 82%, rgba(0, 119, 255, 0.09), transparent 40%),
+    linear-gradient(180deg, #0c141f 0%, #0e1621 55%, #0a1019 100%);
+  background-attachment: fixed;
+}
+
+/* ==================== SHELL ESTILO TELEGRAM ==================== */
+.tg-app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--tg-bg);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ==================== BARRA SUPERIOR DO BOT ==================== */
+.tg-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: max(11px, env(safe-area-inset-top)) 14px 11px;
+  background: var(--tg-header);
+  border-bottom: 1px solid rgba(0, 168, 255, 0.2);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+}
+
+.tg-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.96rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, #0077ff, #00d2ff);
+  border: 2px solid var(--neon-blue-bright);
+  box-shadow: 0 0 14px var(--neon-blue-glow);
+}
+
+.tg-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tg-bot-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.tg-verified {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--neon-blue);
+  color: #041320;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.tg-bot-status {
+  font-size: 0.78rem;
+  color: #54c5ff;
+  margin-top: 1px;
+}
+
+.tg-header-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  color: #6ee7b7;
+  display: none;
+}
+
+.tg-header-badge.show {
+  display: inline-flex;
+}
+
+/* ==================== ÁREA DE MENSAGEM (1 TELA POR VEZ) ==================== */
+.tg-chat-area {
+  flex: 1;
+  padding: 14px 12px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.view {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.view.active {
+  display: flex;
+  animation: tgMessageSwap 0.2s ease-out;
+}
+
+@keyframes tgMessageSwap {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================== BOLHA DO BOT ==================== */
+.tg-bubble {
+  width: 100%;
+  background: var(--tg-bubble);
+  border: 1px solid var(--tg-bubble-border);
+  border-radius: var(--radius-bubble);
+  border-bottom-left-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+}
+
+.tg-media-box {
+  position: relative;
+  width: 100%;
+  background: #0a1019;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-hero-media {
+  aspect-ratio: 16 / 10;
+  min-height: 205px;
+  border-bottom: 1px solid rgba(0, 168, 255, 0.22);
+}
+
+.tg-media-img,
+.tg-media-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.tg-viewer-media-box {
+  min-height: 240px;
+  max-height: 50vh;
+  background: #070d14;
+  border-bottom: 1px solid rgba(0, 168, 255, 0.22);
+}
+
+.tg-viewer-media-box .tg-media-img,
+.tg-viewer-media-box .tg-media-video {
+  max-height: 50vh;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Fallback elegante se fundo_aura_apk.jpg ainda não estiver em assets/ */
+.tg-hero-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(0, 168, 255, 0.4), transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(124, 58, 237, 0.42), transparent 50%),
+    linear-gradient(145deg, #071324 0%, #101f36 52%, #0a1426 100%);
+  overflow: hidden;
+}
+
+.tg-hero-fallback[hidden] {
+  display: none !important;
+}
+
+.tg-fallback-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(0, 168, 255, 0.22);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.tg-fallback-logo {
+  position: relative;
+  z-index: 1;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  color: #fff;
+  background: linear-gradient(135deg, #0088ff, #00d4ff);
+  box-shadow: 0 0 26px rgba(0, 168, 255, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+}
+
+.tg-fallback-title {
+  position: relative;
+  z-index: 1;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(0, 168, 255, 0.7);
+}
+
+.tg-fallback-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 0.74rem;
+  color: #93c5fd;
+  background: rgba(6, 12, 22, 0.65);
+  border: 1px solid rgba(0, 168, 255, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.tg-media-fallback {
+  width: 100%;
+  min-height: 220px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  background: linear-gradient(145deg, #0a1525, #142238);
+  color: #dceaff;
+}
+
+.tg-media-fallback .fb-icon {
+  font-size: 2.3rem;
+}
+
+.tg-media-fallback .fb-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.tg-media-fallback .fb-path {
+  font-size: 0.78rem;
+  color: #7dd3fc;
+}
+
+/* ==================== TEXTO DENTRO DA BOLHA ==================== */
+.tg-text {
+  padding: 13px 15px 6px;
+  font-size: 0.98rem;
+  line-height: 1.48;
+  color: var(--tg-text);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tg-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.tg-paragraph {
+  font-size: 0.92rem;
+  color: #cfe0f5;
+  line-height: 1.45;
+}
+
+.tg-info-lines {
+  background: rgba(10, 18, 29, 0.85);
+  border: 1px solid rgba(0, 168, 255, 0.28);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.tg-pix-box {
+  background: rgba(0, 168, 255, 0.1);
+  border: 1.5px solid var(--neon-blue);
+  border-radius: 12px;
+  padding: 13px;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(0, 168, 255, 0.2);
+}
+
+.tg-pix-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  font-weight: 800;
+}
+
+.tg-pix-key {
+  margin-top: 4px;
+  font-size: 1.42rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #fff;
+  user-select: all;
+}
+
+.tg-meta-time {
+  padding: 0 13px 9px;
+  text-align: right;
+  font-size: 0.68rem;
+  color: var(--tg-text-muted);
+  letter-spacing: 0.03em;
+}
+
+/* ==================== BOTÕES INLINE RETANGULARES NEON AZUL ==================== */
+.tg-keyboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tg-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--neon-blue);
+  background: var(--tg-btn-bg);
+  color: #f4faff;
+  font-size: 0.93rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow:
+    0 0 12px rgba(0, 168, 255, 0.22),
+    inset 0 0 12px rgba(0, 168, 255, 0.06);
+  transition: transform 0.12s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.tg-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  line-height: 1.25;
+}
+
+.tg-emoji {
+  font-size: 1.06em;
+  line-height: 1;
+}
+
+.tg-btn:hover,
+.tg-btn:active {
+  background: var(--tg-btn-bg-hover);
+  border-color: var(--neon-blue-bright);
+  box-shadow:
+    0 0 20px rgba(0, 168, 255, 0.45),
+    inset 0 0 14px rgba(0, 168, 255, 0.12);
+  transform: scale(0.99);
+}
+
+.tg-btn.is-promo {
+  border-color: var(--promo-red);
+  box-shadow:
+    0 0 16px rgba(255, 36, 66, 0.32),
+    inset 0 0 12px rgba(255, 36, 66, 0.08);
+}
+
+.tg-btn-primary {
+  background: linear-gradient(135deg, rgba(0, 120, 215, 0.35), rgba(0, 168, 255, 0.22));
+  border-color: var(--neon-blue-bright);
+}
+
+.tg-btn-green {
+  border-color: var(--green-border);
+  background: rgba(12, 42, 31, 0.92);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+}
+
+.tg-btn-green:hover,
+.tg-btn-green:active {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #6ee7b7;
+}
+
+.tg-btn-back {
+  border-color: rgba(0, 168, 255, 0.65);
+  background: rgba(13, 21, 32, 0.92);
+  color: #cfe8ff;
+}
+
+.tg-btn-danger {
+  border-color: var(--danger);
+  background: rgba(68, 13, 29, 0.9);
+  color: #ffe4e6;
+}
+
+.tg-btn-danger-outline {
+  border-color: rgba(244, 63, 94, 0.7);
+  background: rgba(32, 13, 22, 0.9);
+  color: #fda4af;
+}
+
+/* Troca de arquivo 1 / 2 dentro do pacote */
+.tg-file-switcher {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tg-chip-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 168, 255, 0.45);
+  background: rgba(12, 22, 34, 0.92);
+  color: #cce8ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tg-chip-btn.active {
+  background: rgba(0, 168, 255, 0.26);
+  border-color: var(--neon-blue-bright);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(0, 168, 255, 0.35);
+}
+
+/* ==================== SELO PROMOÇÃO E PREÇOS ==================== */
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff1744, #d90429);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 0 12px rgba(255, 23, 68, 0.55);
+}
+
+.discount-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--promo-yellow);
+  color: #111827;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.price-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-block-center {
+  justify-content: center;
+  gap: 6px;
+}
+
+.price-normal {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #56ccf2;
+}
+
+.price-old {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fca5a5;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.price-new {
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: #4ade80;
+}
+
+.price-new-lg {
+  font-size: 1.65rem;
+}
+
+/* ==================== FORMULÁRIOS DARK ==================== */
+.tg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.tg-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #b7cde4;
+  margin-bottom: 4px;
+}
+
+.tg-input {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(0, 168, 255, 0.45);
+  background: #0b1420;
+  color: #fff;
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.tg-input:focus {
+  border-color: var(--neon-blue-bright);
+  box-shadow: 0 0 0 3px rgba(0, 168, 255, 0.22);
+}
+
+.tg-error {
+  min-height: 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fda4af;
+}
+
+.helper-text {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: #7dd3fc;
+}
+
+/* ==================== PAINEL ADMIN ==================== */
+.admin-list {
+  padding: 6px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-card {
+  background: #101b29;
+  border: 1px solid rgba(0, 168, 255, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+}
+
+.admin-card-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.admin-price-field {
+  flex: 1;
+  min-width: 120px;
+}
+
+.admin-btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.admin-sm-btn {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--neon-blue);
+  background: rgba(16, 29, 44, 0.95);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+
+.admin-sm-btn.promo {
+  border-color: var(--promo-red);
+  background: rgba(190, 18, 60, 0.35);
+}
+
+.admin-sm-btn.save {
+  border-color: #34d399;
+  background: rgba(6, 95, 70, 0.45);
+}
+
+.admin-sm-btn.remove:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.admin-sm-btn.danger {
+  border-color: rgba(244, 63, 94, 0.65);
+  color: #fda4af;
+}
+
+.admin-item-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-item-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.admin-item-file {
+  font-size: 0.74rem;
+  color: #7dd3fc;
+  word-break: break-all;
+}
+
+/* ==================== MODAIS DARK ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(5, 9, 15, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: var(--tg-bubble);
+  border: 1.5px solid var(--neon-blue);
+  border-radius: 16px;
+  box-shadow: 0 0 32px rgba(0, 168, 255, 0.25);
+}
+
+.modal-head {
+  padding: 13px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-head h3 {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.modal-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.promo-target-label {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(0, 168, 255, 0.12);
+  border: 1px solid rgba(0, 168, 255, 0.35);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.promo-preview-box {
+  padding: 11px;
+  border-radius: 10px;
+  background: #0d1623;
+  border: 1px dashed rgba(0, 168, 255, 0.4);
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==================== TOAST ==================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(18px);
+  z-index: 90;
+  max-width: 90vw;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #17212b;
+  border: 1.5px solid var(--neon-blue);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 0 18px rgba(0, 168, 255, 0.35);
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

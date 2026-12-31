@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.aurastudios.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.aurastudios.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix ""
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Copia automaticamente index.html, styles.css, app.js e assets/ da pasta raiz para o APK
+tasks.register('syncWebAssets', Copy) {
+    def webRoot = file("${rootDir}/..")
+    def destDir = file("${projectDir}/src/main/assets/www")
+    doFirst {
+        delete destDir
+    }
+    from(webRoot) {
+        include 'index.html'
+        include 'styles.css'
+        include 'app.js'
+        include 'manifest.json'
+        include 'assets/**'
+    }
+    into destDir
+}
+
+preBuild.dependsOn syncWebAssets
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}

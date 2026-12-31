@@ -1,0 +1,11 @@
+COLOQUE AQUI DENTRO DESTA PASTA (assets) OS 7 ARQUIVOS DO APP AURA STUDIOS:
+
+1. fundo_aura_apk.jpg   (fundo em tela cheia do menu)
+2. gif_aura_1.gif       (PACK DE GIFS)
+3. gif_aura_2.gif       (PACK DE GIFS)
+4. banner1.jpg          (BANNERS, MONTAGENS E IMAGENS)
+5. banner2.jpg          (BANNERS, MONTAGENS E IMAGENS)
+6. video_aura_1.mp4     (VÍDEOS)
+7. video_aura_2.mp4     (VÍDEOS)
+
+Dica: respeite exatamente letras minúsculas, pontos e extensão (.jpg, .gif, .mp4).

@@ -1,0 +1,10 @@
+{
+  "name": "Aura Studios",
+  "short_name": "Aura Studios",
+  "description": "GIFs, Banners, Montagens, Imagens e Vídeos - Aura Studios",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#090714",
+  "theme_color": "#090714",
+  "orientation": "portrait"
+}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1621" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Aura Studios — Bot de Vendas</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Notificação rápida (Toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="tg-app">
+    <!-- Cabeçalho estilo chat do Telegram -->
+    <header class="tg-header">
+      <div class="tg-avatar" aria-hidden="true">AS</div>
+      <div class="tg-header-info">
+        <div class="tg-bot-name">
+          Aura Studios <span class="tg-verified" title="Verificado">✓</span>
+        </div>
+        <div id="tg-bot-status" class="tg-bot-status">bot • online</div>
+      </div>
+      <div id="tg-header-badge" class="tg-header-badge" aria-live="polite"></div>
+    </header>
+
+    <!-- Área de conversa do bot: mostra UMA mensagem/tela por vez -->
+    <main class="tg-chat-area">
+      <!-- ==================== MENSAGEM 1: MENU PRINCIPAL ==================== -->
+      <section id="view-home" class="tg-message view active" aria-label="Menu Principal">
+        <div class="tg-bubble">
+          <div class="tg-media-box tg-hero-media">
+            <img
+              id="home-banner-img"
+              class="tg-media-img"
+              src="assets/fundo_aura_apk.jpg"
+              alt="Aura Studios"
+            />
+            <div id="home-banner-fallback" class="tg-hero-fallback" hidden>
+              <div class="tg-fallback-glow"></div>
+              <div class="tg-fallback-logo">✦</div>
+              <div class="tg-fallback-title">AURA STUDIOS</div>
+              <div class="tg-fallback-sub">assets/fundo_aura_apk.jpg</div>
+            </div>
+          </div>
+          <div class="tg-text">
+            🔥 Bem-vindo à <strong>Aura Studios</strong>! Escolha uma opção:
+          </div>
+          <div class="tg-meta-time">bot</div>
+        </div>
+
+        <nav id="home-buttons" class="tg-keyboard" aria-label="Opções do Menu Principal">
+          <!-- Renderizado via app.js -->
+        </nav>
+      </section>
+
+      <!-- ==================== MENSAGEM 2: PACOTE SELECIONADO ==================== -->
+      <section id="view-category" class="tg-message view" aria-label="Detalhes do Pacote">
+        <div id="category-bubble" class="tg-bubble">
+          <!-- Foto/GIF/vídeo grande, seletor de arquivo, nome e preço -->
+        </div>
+
+        <div id="category-keyboard" class="tg-keyboard">
+          <!-- [ Comprar pelo Pix ] [ Entrar em Contato ] [ Voltar ] -->
+        </div>
+      </section>
+
+      <!-- ==================== MENSAGEM 3: PAGAMENTO VIA PIX ==================== -->
+      <section id="view-pix" class="tg-message view" aria-label="Pagamento via Pix">
+        <div id="pix-bubble" class="tg-bubble">
+          <!-- Chave Pix 44991848428, valor, e-mail -->
+        </div>
+
+        <div id="pix-keyboard" class="tg-keyboard">
+          <!-- [ Copiar Pix ] [ Já Paguei / Enviar Comprovante ] [ Voltar ] -->
+        </div>
+      </section>
+
+      <!-- ==================== MENSAGEM 4: ENTRAR EM CONTATO ==================== -->
+      <section id="view-contact" class="tg-message view" aria-label="Contato">
+        <div class="tg-bubble">
+          <div class="tg-text">
+            <div class="tg-title">📞 Entrar em Contato</div>
+            <p class="tg-paragraph">Fale diretamente com a equipe <strong>Aura Studios</strong>:</p>
+            <div class="tg-info-lines">
+              <div>💬 <strong>WhatsApp:</strong> 044991848428</div>
+              <div>✉️ <strong>E-mail:</strong> aurastudios91@gmail.com</div>
+              <div>💳 <strong>Pix:</strong> 44991848428</div>
+            </div>
+          </div>
+          <div class="tg-meta-time">bot</div>
+        </div>
+
+        <div class="tg-keyboard">
+          <a class="tg-btn tg-btn-green" href="https://wa.me/5544991848428?text=Ol%C3%A1%2C%20vim%20pelo%20app%20Aura%20Studios!" target="_blank" rel="noopener">
+            <span class="tg-emoji">💬</span> Chamar no WhatsApp
+          </a>
+          <a class="tg-btn" href="mailto:aurastudios91@gmail.com">
+            <span class="tg-emoji">✉️</span> Enviar E-mail
+          </a>
+          <button type="button" class="tg-btn" data-action="copy-pix">
+            <span class="tg-emoji">📋</span> Copiar Pix (44991848428)
+          </button>
+          <button type="button" class="tg-btn tg-btn-back" data-action="go-home">
+            <span class="tg-emoji">⬅️</span> Voltar
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== MENSAGEM 5: LOGIN DO ADMIN ==================== -->
+      <section id="view-admin-login" class="tg-message view" aria-label="Login do Admin">
+        <div class="tg-bubble">
+          <div class="tg-text">
+            <div class="tg-title">🔐 Área do Admin</div>
+            <p class="tg-paragraph">Digite a senha de administrador para trocar arquivos, mudar preços e colocar promoções.</p>
+            <form id="admin-login-form" class="tg-form" autocomplete="off">
+              <label class="tg-label" for="admin-password-input">Senha do Admin</label>
+              <input
+                id="admin-password-input"
+                class="tg-input"
+                type="password"
+                placeholder="Digite a senha"
+                required
+                autocomplete="new-password"
+              />
+              <div id="admin-login-error" class="tg-error" role="alert"></div>
+              <button type="submit" class="tg-btn tg-btn-primary">
+                <span class="tg-emoji">🔓</span> Entrar no Admin
+              </button>
+            </form>
+          </div>
+          <div class="tg-meta-time">bot</div>
+        </div>
+
+        <div class="tg-keyboard">
+          <button type="button" class="tg-btn tg-btn-back" data-action="go-home">
+            <span class="tg-emoji">⬅️</span> Voltar
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== MENSAGEM 6: PAINEL DO ADMIN ==================== -->
+      <section id="view-admin" class="tg-message view" aria-label="Painel do Admin">
+        <div class="tg-bubble">
+          <div class="tg-text">
+            <div class="tg-title">🛠️ Painel do Administrador</div>
+            <p class="tg-paragraph">Suas alterações de preço, promoções e arquivos ficam salvas mesmo fechando e abrindo o app.</p>
+          </div>
+          <div id="admin-categories-list" class="admin-list">
+            <!-- Renderizado via app.js -->
+          </div>
+          <div class="tg-meta-time">admin</div>
+        </div>
+
+        <div class="tg-keyboard">
+          <button type="button" class="tg-btn tg-btn-danger-outline" data-action="reset-defaults">
+            <span class="tg-emoji">🔄</span> Restaurar Padrão
+          </button>
+          <button type="button" class="tg-btn tg-btn-back" data-action="exit-admin">
+            <span class="tg-emoji">⬅️</span> Voltar
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== MENSAGEM 7: TELA DE SAÍDA ==================== -->
+      <section id="view-exit" class="tg-message view" aria-label="Sair do App">
+        <div class="tg-bubble">
+          <div class="tg-text">
+            <div class="tg-title">👋 Obrigado por visitar a Aura Studios!</div>
+            <p class="tg-paragraph">Todas as suas promoções e arquivos salvos continuam guardados. Você pode fechar o aplicativo com segurança ou voltar ao menu.</p>
+            <div class="tg-info-lines">
+              <div>💬 WhatsApp: 044991848428</div>
+              <div>✉️ aurastudios91@gmail.com</div>
+              <div>💳 Pix: 44991848428</div>
+            </div>
+          </div>
+          <div class="tg-meta-time">bot</div>
+        </div>
+
+        <div class="tg-keyboard">
+          <button type="button" class="tg-btn tg-btn-danger" data-action="confirm-exit-app">
+            <span class="tg-emoji">❌</span> Fechar App
+          </button>
+          <button type="button" class="tg-btn tg-btn-back" data-action="go-home">
+            <span class="tg-emoji">⬅️</span> Voltar
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: COLOCAR EM PROMOÇÃO (ADMIN) ==================== -->
+  <div id="modal-promo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="promo-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="promo-modal-title">🔥 Colocar em Promoção</h3>
+      </div>
+      <form id="promo-form" class="modal-body">
+        <div id="promo-target-name" class="promo-target-label"></div>
+
+        <div>
+          <label class="tg-label" for="promo-old-price">Preço Antigo (R$)</label>
+          <input
+            id="promo-old-price"
+            class="tg-input"
+            type="text"
+            inputmode="decimal"
+            placeholder="Ex: 29,90"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="tg-label" for="promo-new-price">Preço Novo da Promoção (R$)</label>
+          <input
+            id="promo-new-price"
+            class="tg-input"
+            type="text"
+            inputmode="decimal"
+            placeholder="Ex: 14,90"
+            required
+          />
+        </div>
+
+        <div id="promo-preview-box" class="promo-preview-box">
+          Digite os valores para ver o desconto calculado automaticamente.
+        </div>
+
+        <div id="promo-error" class="tg-error" role="alert"></div>
+
+        <div class="tg-keyboard">
+          <button type="submit" class="tg-btn tg-btn-green">
+            <span class="tg-emoji">💾</span> Salvar Promoção
+          </button>
+          <button type="button" class="tg-btn tg-btn-back" data-action="close-promo-modal">
+            <span class="tg-emoji">⬅️</span> Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TROCAR / ADICIONAR ARQUIVO (ADMIN) ==================== -->
+  <div id="modal-file" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="file-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="file-modal-title">📁 Trocar Arquivo</h3>
+      </div>
+      <form id="file-form" class="modal-body">
+        <div id="file-target-info" class="promo-target-label"></div>
+
+        <div>
+          <label class="tg-label" for="file-display-title">Nome exibido no bot</label>
+          <input
+            id="file-display-title"
+            class="tg-input"
+            type="text"
+            placeholder="Ex: GIF Aura 1"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="tg-label" for="file-asset-name">Nome do arquivo na pasta assets/</label>
+          <input
+            id="file-asset-name"
+            class="tg-input"
+            type="text"
+            placeholder="Ex: gif_aura_1.gif"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="tg-label" for="file-upload-input">Ou escolha um arquivo do aparelho (fica salvo no app)</label>
+          <input
+            id="file-upload-input"
+            class="tg-input"
+            type="file"
+          />
+          <div id="file-upload-status" class="helper-text"></div>
+        </div>
+
+        <div id="file-error" class="tg-error" role="alert"></div>
+
+        <div class="tg-keyboard">
+          <button type="submit" class="tg-btn tg-btn-primary">
+            <span class="tg-emoji">💾</span> Salvar Arquivo
+          </button>
+          <button type="button" class="tg-btn tg-btn-back" data-action="close-file-modal">
+            <span class="tg-emoji">⬅️</span> Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

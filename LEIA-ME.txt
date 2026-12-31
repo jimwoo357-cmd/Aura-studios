@@ -1,0 +1,37 @@
+==================================================
+  AURA STUDIOS - GUIA DE ARQUIVOS E PROMOÇÕES
+==================================================
+
+1) EM QUAL PASTA COLOCAR CADA ARQUIVO:
+Coloque TODOS os seus arquivos dentro da pasta:
+  assets\
+
+Nomes exatos dos 7 arquivos:
+  - Fundo em tela cheia do menu:
+      assets\fundo_aura_apk.jpg
+
+  - Botão PACK DE GIFS (R$ 12,00):
+      assets\gif_aura_1.gif
+      assets\gif_aura_2.gif
+
+  - Botão BANNERS, MONTAGENS E IMAGENS (R$ 20,00):
+      assets\banner1.jpg
+      assets\banner2.jpg
+
+  - Botão VÍDEOS (R$ 25,00):
+      assets\video_aura_1.mp4
+      assets\video_aura_2.mp4
+
+2) COMO ABRIR O APP:
+Abra o arquivo index.html no navegador (ou empacote esta pasta em APK/WebView).
+
+3) CONTATOS MANTIDOS NO APP:
+  - Pix:      44991848428
+  - WhatsApp: 044991848428
+  - E-mail:   aurastudios91@gmail.com
+
+4) ÁREA DO ADMIN (senha: aura2026):
+  - Colocar/tirar promoção em cada botão ou arquivo individual (GIF, Imagem, Vídeo IA)
+  - Alterar preços normais
+  - Trocar/adicionar arquivos direto pelo app (salvos mesmo fechando o app)
+  - Botão SAIR / VOLTAR em todas as páginas
