@@ -109,7 +109,7 @@
             {
               id: 'video_1',
               title: 'Vídeo Aura 1',
-              fileName: 'video_aura_1.mp4',
+              fileName: 'video aura.mp4',
               type: 'video',
               promo: null,
               hasCustomBlob: false
