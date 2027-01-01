@@ -168,6 +168,37 @@
     }
   }
 
+  const SB_URL='https://eqiwklpypatbsqszpaaj.supabase.co';
+const SB_KEY='sb_publishable_3d1Aws4oUSWKcye9Pv7n6w_2WGsq_t7';
+let sbTimer=null;
+function sbEnviar(){
+  clearTimeout(sbTimer);
+  sbTimer=setTimeout(()=>{
+    fetch(SB_URL+'/rest/v1/loja?id=eq.1',{
+      method:'PATCH',
+      headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({dados:appData})
+    }).catch(()=>{});
+  },800);
+}
+const _saveDataOriginal=saveData;
+saveData=function(){ _saveDataOriginal(); sbEnviar(); };
+fetch(SB_URL+'/rest/v1/loja?id=eq.1&select=dados',{headers:{'apikey':SB_KEY}})
+  .then(r=>r.json())
+  .then(rows=>{
+    const remoto=rows&&rows[0]&&rows[0].dados;
+    if(remoto&&Array.isArray(remoto.categories)&&remoto.categories.length){
+      if(localStorage.getItem(STORAGE_KEY)!==JSON.stringify(remoto)){
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(remoto));
+        if(!sessionStorage.getItem('auraSync')){
+          sessionStorage.setItem('auraSync','1');
+          location.reload();
+        }
+      }
+    }else{
+      sbEnviar();
+    }
+  }).catch(()=>{});
   // ==================== PERSISTÊNCIA DE ARQUIVOS (IndexedDB) ====================
   function openMediaDB() {
     if (idbPromise) return idbPromise;
