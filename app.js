@@ -599,6 +599,10 @@ fetch(SB_URL+'/rest/v1/loja?id=eq.1&select=dados',{headers:{'apikey':SB_KEY}})
 
     container.innerHTML = `
       ${catButtonsHTML}
+      <button type="button" class="tg-btn" data-action="copy-pix">
+  <span class="tg-btn-line"><span class="tg-emoji">❤️</span> Ajude o app</span>
+</button>
+<div style="text-align:center;font-size:13px;opacity:.85;padding:2px 0 6px">Pix: ${escapeHTML(CONTACT.pix)}</div>
       <button type="button" class="tg-btn" data-action="open-contact">
         <span class="tg-btn-line"><span class="tg-emoji">📞</span> Entrar em Contato</span>
       </button>
@@ -677,7 +681,9 @@ fetch(SB_URL+'/rest/v1/loja?id=eq.1&select=dados',{headers:{'apikey':SB_KEY}})
 
     const waUrl = buildWhatsAppUrl(`${cat.name} (${item.title})`, priceInfo);
     keyboard.innerHTML = `
-    
+      <button type="button" class="tg-btn tg-btn-primary" data-open-pix-cat="${escapeHTML(cat.id)}" data-open-pix-item="${escapeHTML(item.id)}">
+        <span class="tg-btn-line"><span class="tg-emoji">💳</span> Comprar pelo Pix</span>
+      </button>
       <a class="tg-btn tg-btn-green" href="${waUrl}" target="_blank" rel="noopener">
         <span class="tg-btn-line"><span class="tg-emoji">📞</span> Entrar em Contato</span>
       </a>
