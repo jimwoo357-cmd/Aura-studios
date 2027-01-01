@@ -728,7 +728,7 @@
           <div class="admin-card-title">🖼️ Banner do Menu Principal</div>
         </div>
         <div class="admin-item-file">
-          ${appData.customBgBlob ? 'Usando imagem trocada pelo Admin' : 'assets/fundo_aura_apk.jpg'}
+          ${appData.customBgBlob ? 'Usando imagem trocada pelo Admin' : 'assets/aura.jpg'}
         </div>
         <div class="admin-btn-grid">
           <label class="admin-sm-btn save" style="cursor:pointer;">
