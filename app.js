@@ -513,7 +513,7 @@
   }
 
   // ==================== RENDERIZAÇÃO: MENU PRINCIPAL (BOT) ====================
-  +() {
+  function renderHome(){
     const container = document.getElementById('home-buttons');
     if (!container) return;
 
