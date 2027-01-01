@@ -3,7 +3,7 @@
 
   // ==================== CONFIGURAÇÕES FIXAS ====================
   const ADMIN_PASSWORD = 'aura2026';
-  const STORAGE_KEY = 'aura_studios_data_v1';
+  const STORAGE_KEY = 'aura_studios_data_v2';
   const IDB_NAME = 'aura_studios_media_db';
   const IDB_VERSION = 1;
   const IDB_STORE = 'files';
@@ -108,7 +108,7 @@
           items: [
             {
               id: 'video_1',
-              title: 'Vídeo Aura 1',
+              title: 'Vídeo Aura 2',
               fileName: 'video aura.mp4',
               type: 'video',
               promo: null,
@@ -117,7 +117,7 @@
             {
               id: 'video_2',
               title: 'Vídeo Aura 2',
-              fileName: 'video_aura_2.mp4',
+              fileName: 'video aura.mp4',
               type: 'video',
               promo: null,
               hasCustomBlob: false
