@@ -517,7 +517,7 @@
     const container = document.getElementById('home-buttons');
     if (!container) return;
 
-    const catButtonsHTML = appData.categories.map((cat) => {
+    const catButtonsHTML = appData.categories.filter(c=>c.id!='gifs').map((cat) => {
       const priceInfo = getCategoryPriceInfo(cat);
       if (priceInfo.isPromo) {
         return `
