@@ -57,7 +57,7 @@
             {
               id: 'banner_1',
               title: 'Banner 1',
-              fileName: 'banner1.jpg',
+              fileName: 'bom dia.png',
               type: 'image',
               promo: null,
               hasCustomBlob: false
@@ -65,7 +65,7 @@
             {
               id: 'banner_2',
               title: 'Banner 2',
-              fileName: 'banner2.jpg',
+              fileName: 'boa noite.png',
               type: 'image',
               promo: null,
               hasCustomBlob: false
@@ -83,7 +83,7 @@
             {
               id: 'montagem_1',
               title: 'Montagem 1',
-              fileName: 'banner1.jpg',
+              fileName: 'montagem.png',
               type: 'image',
               promo: null,
               hasCustomBlob: false
@@ -91,7 +91,7 @@
             {
               id: 'montagem_2',
               title: 'Montagem 2',
-              fileName: 'banner2.jpg',
+              fileName: 'montagem.png',
               type: 'image',
               promo: null,
               hasCustomBlob: false
