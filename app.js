@@ -677,9 +677,7 @@ fetch(SB_URL+'/rest/v1/loja?id=eq.1&select=dados',{headers:{'apikey':SB_KEY}})
 
     const waUrl = buildWhatsAppUrl(`${cat.name} (${item.title})`, priceInfo);
     keyboard.innerHTML = `
-      <button type="button" class="tg-btn tg-btn-primary" data-open-pix-cat="${escapeHTML(cat.id)}" data-open-pix-item="${escapeHTML(item.id)}">
-        <span class="tg-btn-line"><span class="tg-emoji">💳</span> Comprar pelo Pix</span>
-      </button>
+    
       <a class="tg-btn tg-btn-green" href="${waUrl}" target="_blank" rel="noopener">
         <span class="tg-btn-line"><span class="tg-emoji">📞</span> Entrar em Contato</span>
       </a>
