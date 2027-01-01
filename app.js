@@ -48,7 +48,7 @@
         },
         {
           id: 'banners',
-          name: 'BANNERS, MONTAGENS E IMAGENS',
+          name: 'BANNERS',
           icon: '🖼️',
           typeLabel: 'Imagem',
           price: 20.0,
@@ -72,7 +72,33 @@
             }
           ]
         },
-        {
+         {
+          id: 'montagens',
+          name: 'MONTAGEM DE IMAGENS',
+          icon: '🖼️',
+          typeLabel: 'Imagem',
+          price: 30.0,
+          promo: null,
+          items: [
+            {
+              id: 'montagem_1',
+              title: 'Montagem 1',
+              fileName: 'banner1.jpg',
+              type: 'image',
+              promo: null,
+              hasCustomBlob: false
+            },
+            {
+              id: 'montagem_2',
+              title: 'Montagem 2',
+              fileName: 'banner2.jpg',
+              type: 'image',
+              promo: null,
+              hasCustomBlob: false
+            }
+          ]
+       
+         },{
           id: 'videos',
           name: 'VÍDEOS',
           icon: '🎬',
